@@ -29,23 +29,20 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Fix Expo dependency versions
+        run: npx expo install --fix --npm
+
+      - name: Check Expo dependencies
+        run: npx expo install --check --npm
+
       - name: Expo Prebuild
         run: npx expo prebuild --platform android --clean
-
-      - name: Fix Gradle Version
-        run: |
-          sed -i 's#distributionUrl=.*#distributionUrl=https\\://services.gradle.org/distributions/gradle-8.14.3-all.zip#' android/gradle/wrapper/gradle-wrapper.properties
-
-      - name: Check Gradle
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew --version
 
       - name: Build Android APK
         run: |
           cd android
-          ./gradlew assembleRelease
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
