@@ -19,16 +19,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm install
-
-      - name: Setup Expo
-        run: npx expo install --check
-
-      - name: Build APK
-        run: npx expo prebuild --platform android --clean
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -36,7 +29,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Build Release APK
+      - name: Expo Prebuild
+        run: npx expo prebuild --platform android --clean
+
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
