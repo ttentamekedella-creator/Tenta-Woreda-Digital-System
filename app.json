@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Tenta Woreda Digital System",
+    "slug": "tenta-woreda-digital-system",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.tentaworeda.digitalsystem",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0756A8"
+      }
+    },
+    "splash": {
+      "backgroundColor": "#0756A8"
+    }
+  }
+}
